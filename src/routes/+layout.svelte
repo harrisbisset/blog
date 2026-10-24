@@ -3,10 +3,11 @@
 	import '../app.css';
 	// import favicon from '$lib/assets/favicon.svg';
 
-	let { data, children } = $props();
+	let { children } = $props();
 </script>
 
 <svelte:head>
+	<title>bisset.dev</title>
 	<!-- <link rel="icon" href={favicon} /> -->
 </svelte:head>
 

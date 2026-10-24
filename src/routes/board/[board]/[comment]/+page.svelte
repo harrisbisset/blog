@@ -12,7 +12,13 @@
 			});
 		}
 	});
+
+	const back_text = `< ${data.board_name}`
 </script>
+
+<div>
+	<a href={`/board/${data.board_name}`}>{back_text}</a>
+</div>
 
 <div class="flex w-full flex-col items-center pb-36">
 	<div class="w-4/5">
