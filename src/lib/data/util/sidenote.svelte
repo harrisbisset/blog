@@ -2,10 +2,11 @@
 	const { children } = $props();
 </script>
 
-<div class="float-none md:float-right m-1 md:w-1/4">
-	<div class="w-full bg-background-2 text-lg px-1 pt-1 pb-0.5">Side note:</div>
+<!-- in the text column (and held to its measure) until there is room to float beside it -->
+<aside
+	class="my-4 max-w-measure border-l-4 border-cobalt pl-3 text-base lg:float-right lg:clear-right lg:ml-8 lg:w-80"
+>
+	<div class="text-sm font-bold text-cobalt">Side note</div>
 
-	<div class="bg-zinc-50 p-1 text-lg">
-		{@render children?.()}
-	</div>
-</div>
+	{@render children?.()}
+</aside>

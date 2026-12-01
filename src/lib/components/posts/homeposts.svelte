@@ -6,14 +6,12 @@
 </script>
 
 {#snippet title_component()}
-	<div>
-		<span>lastest</span>
-		<a href="/blog" class="cursor-pointer transition-[padding-left] hover:pl-6">posts</a>
-	</div>
+	<span>latest</span>
+	<a href="/blog" class="group inline-block">
+		<span class="inline-block slide">posts</span>
+	</a>
 {/snippet}
 
-<BoxCase colour={'orange'} TitleComponent={title_component} width={'80%'}>
-	<div class="w-full md:w-4/5 h-full">
-		<Posts {posts} />
-	</div>
+<BoxCase colour="cobalt" TitleComponent={title_component}>
+	<Posts {posts} level={3} featured />
 </BoxCase>

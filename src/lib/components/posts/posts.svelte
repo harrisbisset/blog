@@ -1,18 +1,28 @@
 <script lang="ts">
 	import type { blog_post_t } from '$lib';
-	import Post from './post.svelte';
-	import TopPost from './toppost.svelte';
+	import Entry from '../util/entry.svelte';
 
-	const { posts }: { posts: blog_post_t[] } = $props();
+	const {
+		posts,
+		level = 2,
+		featured = false
+	}: {
+		posts: blog_post_t[];
+		level?: 2 | 3;
+		/** give the newest post the display size */
+		featured?: boolean;
+	} = $props();
 </script>
 
-
-<div class="flex flex-col gap-4 h-full">
+<div class="flex flex-col gap-8">
 	{#each posts as post, i}
-		{#if i == 0}
-			<TopPost metadata={post.metadata} path={post.name} />
-		{:else}
-		<Post metadata={post.metadata} path={post.name} />
-		{/if}
+		<Entry
+			href={`/blog/${post.name}`}
+			title={post.metadata.title}
+			date={post.metadata.date}
+			description={post.metadata.description}
+			{level}
+			featured={featured && i == 0}
+		/>
 	{/each}
 </div>

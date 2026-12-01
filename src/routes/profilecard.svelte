@@ -7,10 +7,7 @@
 	<enhanced:img class="rounded-t-sm" alt="profile" src={ProfilePicture} />
 	<div class="flex flex-col gap-y-1.5 px-1 pt-1.5 pb-3">
 		<div class="text-base leading-tight italic">
-			BSc CompSci @ <a
-				class="cursor-pointer decoration-background-1 decoration-2 hover:bg-highlight-1"
-				href="https://www.st-andrews.ac.uk/">St Andrews</a
-			>
+			BSc CompSci @ <a class="cursor-pointer" href="https://www.st-andrews.ac.uk/">St Andrews</a>
 		</div>
 
 		<div class="h-full">All I want to do is boost kpi numbers and row.</div>

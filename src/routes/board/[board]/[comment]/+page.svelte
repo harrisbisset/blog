@@ -1,27 +1,25 @@
 <script lang="ts">
+	import SlashLink from '$lib/components/util/slashlink.svelte';
+	import Title from '$lib/components/util/title.svelte';
 	import type { commentary_t } from '$lib/data/board/index.js';
 
 	const { data } = $props();
 
-	let component: commentary_t | undefined = $state(undefined);
-	data.boards.forEach((element) => {
-		if (element.title == data.board_name) {
-			element.comments.forEach((element) => {
-				component = element;
-				return;
-			});
-		}
-	});
-
-	const back_text = `< ${data.board_name}`
+	const component: commentary_t | undefined = $derived(
+		data.boards
+			.find((board) => board.title == data.board_name)
+			?.comments.find((comment) => comment.name == data.comment_name)
+	);
 </script>
 
-<div>
-	<a href={`/board/${data.board_name}`}>{back_text}</a>
-</div>
+<SlashLink crumb href={`/board/${data.board_name}`}>{data.board_name}</SlashLink>
 
-<div class="flex w-full flex-col items-center pb-36">
-	<div class="w-4/5">
+<!-- gap-4, not the usual gap-6 under a page title: as in a post, the first paragraph's
+     own 8px makes up the 24px -->
+<div class="flex flex-col gap-4">
+	<Title>{data.title}</Title>
+
+	<div class="copy copy-notes">
 		{#if component != undefined}
 			<component.component />
 		{/if}

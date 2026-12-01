@@ -27,11 +27,13 @@ but, unless under specific conditions, this can be a great challenge. not only i
 
 </div>
 
-<div class="pt-6 font-semibold italic">
+<div class="pt-4 font-bold italic">
+
     but i like my functions and i want them to be pure, oh, and i want to write fast code
+
 </div>
 
-<div class="bg-zinc-100 md:ml-8 py-2 px-4 mt-6 max-w-fit">
+<div class="max-w-fit">
 
 ```
 // runs in bytecode
@@ -46,24 +48,17 @@ func (@safe) complexTask(...) io complex_t { ... }
 
 </div>
 
-<div class="pt-4">
-    essentially decorators, but pretty versatile
+essentially decorators, but pretty versatile
 
-    anyway, i think starting from a fairly loose point, using bytecode could be interesting
-</div>
+anyway, i think starting from a fairly loose point, using bytecode could be interesting
 
 <div class="pt-4">
+
     coming back to the main point, i think that different parts of a program have different requirements regarding durability,
-    
     and that treating everything the same way means you miss help.
 
     IO can suck in functional languages, but it can be useful to know about
 
     likewise, lack of strongly typing means things can be missed or overlooked unless there is total knowledge of what a function does
-</div>
 
-<style>
-    pre {
-        overflow: scroll;
-    }
-</style>
+</div>

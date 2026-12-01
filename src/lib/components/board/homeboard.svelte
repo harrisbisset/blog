@@ -7,37 +7,11 @@
 </script>
 
 {#snippet title_component()}
-	<div class="group">
-		<a href="/board" class="board-heading text-transparent">boards</a>
-	</div>
+	<a href="/board" class="group inline-block">
+		<span class="inline-block slide">boards</span>
+	</a>
 {/snippet}
 
-<BoxCase colour={'orange'} TitleComponent={title_component} width={'80%'}>
-	<div class="flex justify-center pt-1">
-		<Board {boards} />
-	</div>
+<BoxCase colour="marigold" TitleComponent={title_component}>
+	<Board {boards} level={3} />
 </BoxCase>
-
-<style>
-	@property --myColor1 {
-		syntax: '<color>';
-		initial-value: #000;
-		inherits: false;
-	}
-
-	@property --myColor2 {
-		syntax: '<color>';
-		initial-value: #000;
-		inherits: false;
-	}
-
-	.board-heading {
-		background: linear-gradient(var(--myColor1), var(--myColor2));
-		background-clip: text;
-		transition: --myColor2 0.3s;
-	}
-
-	.board-heading:hover {
-		--myColor2: var(--color-highlight-1);
-	}
-</style>

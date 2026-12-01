@@ -2,6 +2,6 @@
 	const { children } = $props();
 </script>
 
-<div class="my-2 border border-highlight-1 w-fit py-1 mx-2 px-1.5 text-lg font-semibold">
+<div class="my-4 w-fit max-w-measure bg-marigold px-2 py-1 font-bold">
 	{@render children?.()}
 </div>

@@ -6,14 +6,12 @@ description: ""
 
 <script lang="ts">
     import Heading from '$lib/data/util/heading.svelte'
-    import Content from '$lib/data/util/content.svelte'
     import SideNote from '$lib/data/util/sidenote.svelte'
     import Embold from '$lib/data/util/embold.svelte'
 </script>
 
 <Heading heading={"Introspecting for The Future"} heading_level={1} sub_title={"or why we should gather before continuing the indomitable march of progress"} />
 
-<Content>
 
 A perennial complaint in software is that some core building block/s are inherently flawed, and given a clean slate, those pieces wouldn't be chosen to make the puzzle. History vindicates this idea time and time again. It could be argued for reasons not considered technically correct <sup>citation needed</sup>, or that standards are slipping in the process. However, it is undeniable that it happens.
 
@@ -53,4 +51,3 @@ Primitives are going to need to change.
 
 [Marc Andressen](https://www.youtube.com/watch?v=qBVe3M2g_SA)
 
-</Content>

@@ -1,10 +1,10 @@
-<div class="grid h-lvh grid-cols-3 gap-4">
+<div class="grid grid-cols-2 gap-4 *:aspect-square sm:grid-cols-3">
 	<div id="chess-box-1"></div>
 	<div id="chess-box-2"></div>
 	<div id="chess-box-3"></div>
 	<div id="checkered-blue-1"></div>
-	<div></div>
-	<div></div>
+	<div class="hidden sm:block"></div>
+	<div class="hidden sm:block"></div>
 	<div id="patchwork-1"></div>
 </div>
 

@@ -1,13 +1,123 @@
 @import 'tailwindcss';
 
 @theme {
-	--color-border: #4f92bf;
-	--color-background-1: #263875;
-	--color-background-2: #a5e6d9;
-	--color-highlight-1: #dba45c;
-	--color-highlight-2: #337763;
-	--color-highlight-3: #b8894d;
+	--color-ink: #0b0c0f;
+	--color-paper: #ffffff;
+	--color-muted: #5b606b;
+	--color-cobalt: #0542c4;
+	--color-marigold: #f6aa1d;
 
+	/* the reading measure: paragraphs, callouts and list entries all stop here (max-w-measure) */
+	--container-measure: 40rem;
+	/* line-height for the display size, where the default leading is too open (leading-display) */
+	--leading-display: 1.1;
+}
 
-	--standard-width: 300px;
+@layer base {
+	html {
+		color-scheme: light;
+		scroll-padding-top: 5rem;
+		/* preflight removes the tap flash, so touch gets no feedback at all without this */
+		-webkit-tap-highlight-color: color-mix(in srgb, var(--color-marigold) 40%, transparent);
+	}
+
+	body {
+		background-color: var(--color-paper);
+		color: var(--color-ink);
+		/* a long unbroken word wraps rather than pushing the page sideways */
+		overflow-wrap: break-word;
+	}
+
+	::selection {
+		background-color: var(--color-marigold);
+		color: var(--color-ink);
+	}
+
+	:focus-visible {
+		outline: 3px solid var(--color-marigold);
+		outline-offset: 2px;
+	}
+}
+
+/* The site's whole vocabulary. Anything that plays one of these roles uses the utility,
+   so the role is styled in exactly one place. */
+
+/* the page column: the nav and main share it, which is what keeps their edges aligned */
+@utility shell {
+	@apply mx-auto max-w-6xl px-5 md:px-8;
+}
+
+/* page titles and the featured post */
+@utility title-display {
+	@apply text-3xl leading-display font-bold tracking-tight text-balance sm:text-4xl md:text-5xl;
+}
+
+/* home section headings and list entry titles */
+@utility title-section {
+	@apply text-2xl leading-tight font-bold tracking-tight;
+}
+
+/* the aside under a heading */
+@utility subtitle {
+	@apply border-l-4 border-marigold pl-3 text-muted italic;
+}
+
+/* dates */
+@utility meta {
+	@apply text-sm text-muted tabular-nums;
+}
+
+/* a note's quoted description */
+@utility quip {
+	@apply text-sm text-muted italic;
+}
+
+/* a navigation link's label nudges right on hover; goes on a child of a `group` anchor so
+   the anchor itself stays put under the pointer */
+@utility slide {
+	@apply transition-transform group-hover:translate-x-1;
+}
+
+/* two rows of offset squares; recolour with --check-colour */
+@utility checks {
+	height: 10px;
+	background: conic-gradient(
+			var(--check-colour, var(--color-cobalt)) 25%,
+			transparent 0 50%,
+			var(--check-colour, var(--color-cobalt)) 0 75%,
+			transparent 0
+		)
+		0 0 / 10px 10px;
+}
+
+/* long-form text: blog posts and board notes */
+@layer components {
+	.copy {
+		@apply text-lg;
+	}
+
+	.copy p {
+		max-width: var(--container-measure);
+		padding-block: 0.5rem;
+	}
+
+	/* underlined as well as italic, so a link in running text never reads as plain
+	   emphasis. Links in lists (projects, articles, board notes) are italic alone. */
+	.copy a {
+		@apply italic underline decoration-cobalt decoration-2 underline-offset-3;
+	}
+
+	.copy pre {
+		@apply text-sm leading-6;
+		overflow-x: auto;
+		margin-block: 1rem;
+		padding: 0.5rem 1rem;
+		background-color: color-mix(in oklab, var(--color-ink) 5%, transparent);
+	}
+
+	/* board notes are looser markdown (not everything lands in a <p>), so hold every
+	   block to the same measure; grids are left to run wide */
+	.copy-notes > :not(.grid) {
+		max-width: var(--container-measure);
+	}
 }
